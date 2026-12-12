@@ -63,7 +63,7 @@ tree = """data_final/
 │   └── _temuan_hit/                           ditolak (ada kata kunci)
 ├── dataset_baru_dikeluarkan/        tidak masuk kelas mana pun
 ├── metode_penemuan.csv              sumber penemuan tiap domain
-├── cluster_infeksi.csv              182 klaster infeksi Label 1
+├── cluster_infeksi.csv              182 kelompok konten serupa (Label 1)
 └── runlogs/ , trustpositif/         log & hasil cek TrustPositif"""
 fig = plt.figure(figsize=(6.6, 2.75), dpi=200)
 fig.text(0.02, 0.97, tree, family="DejaVu Sans Mono", fontsize=6.2, va="top", ha="left", linespacing=1.28)

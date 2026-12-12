@@ -2,7 +2,7 @@
 
 Browser extension (Manifest V3, Microsoft Edge / Chrome) + server Flask lokal yang
 mendeteksi konten judi online yang disisipkan ke website berdomain `.ac.id`.
-Model: **Random Forest** (utama) dan **LightGBM** (pembanding) dengan fitur
+Model: **Random Forest** (dipakai pada ekstensi) dan **LightGBM** (dibandingkan saat evaluasi) dengan fitur
 **TF-IDF n-gram (1,2) + 8 fitur struktural** (tautan, iframe, elemen tersembunyi, kedalaman DOM, meta, URL).
 
 > Proyek skripsi — Program Studi Rekayasa Sistem Komputer, Institut Bisnis dan Teknologi Indonesia (2026).
@@ -39,7 +39,7 @@ Dirancang sederhana untuk pengguna awam (saran pembimbing): cukup tahu apakah ha
 | Salin laporan | Ringkasan temuan (termasuk peluang model) siap dikirim ke admin website |
 | Mode manual di domain mana pun | Tombol "Periksa halaman ini" (izin `activeTab`, hanya tab aktif) — berguna untuk demo di halaman uji |
 
-Tidak ada halaman pengaturan, riwayat, atau persentase di antarmuka. Model bawaan: Random Forest (LightGBM tersedia di server sebagai pembanding).
+Tidak ada halaman pengaturan, riwayat, atau persentase di antarmuka. Model pada server: Random Forest.
 
 ## Arsitektur
 
@@ -47,7 +47,7 @@ Tidak ada halaman pengaturan, riwayat, atau persentase di antarmuka. Model bawaa
 Halaman .ac.id ── content.js + scanner.js ──► background.js (service worker) ──HTTP POST──► Flask :5000 /predict
    ▲   (ekstrak teks, tautan, DOM,                    │ badge ikon                             │ engine.py: normalisasi Sastrawi,
    │    deteksi elemen tersembunyi)                   ▼                                        │ 8 fitur struktural, TF-IDF,
-   └── lencana + sorotan ◄──────────── popup.html                                         ▼ RF / LightGBM → JSON
+   └── lencana + sorotan ◄──────────── popup.html                                         ▼ Random Forest → JSON
 ```
 
 - Data halaman **hanya dikirim ke `127.0.0.1`** (ekstensi menolak alamat selain localhost).
@@ -58,8 +58,9 @@ Halaman .ac.id ── content.js + scanner.js ──► background.js (service w
 
 ```
 extension/   manifest.json, content.js, scanner.js, background.js, ringkas.js, popup.*, icons/
-backend/     app.py, engine.py, lexicon.json, requirements.txt, models/ (RF, LightGBM, TF-IDF, scaler)
+backend/     app.py, engine.py, lexicon.json, requirements.txt, models/ (Random Forest, TF-IDF, scaler)
 scripts/     install.ps1, build_assets.py
+evaluasi/    model_pembanding/ (LightGBM, hanya untuk evaluasi, tidak dimuat server)
 tests/       test_parity.py (paritas fitur dengan training), test_api.py (uji endpoint)
 docs/        PANDUAN_LAB.md, KONTRAK_API.md, LAPORAN_TRAINING_FINAL.md, hasil_evaluasi/
 jalankan.ps1 satu perintah untuk demo

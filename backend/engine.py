@@ -75,9 +75,6 @@ def load():
         _state["vectorizer"] = joblib.load(MODEL_DIR / "vectorizer.pkl")
         _state["scaler"] = joblib.load(MODEL_DIR / "scaler.pkl")
         _state["models"]["random_forest"] = joblib.load(MODEL_DIR / "model.pkl")
-        lgb_path = MODEL_DIR / "model_lightgbm.pkl"
-        if lgb_path.exists():
-            _state["models"]["lightgbm"] = joblib.load(lgb_path)
         _load_stem_cache()
         _state["stemmer"] = StemmerFactory().create_stemmer()
         _state["stopword"] = StopWordRemoverFactory().create_stop_word_remover()

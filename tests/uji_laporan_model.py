@@ -33,6 +33,8 @@ OUT = ROOT / "docs" / "hasil_uji"
 OUT.mkdir(parents=True, exist_ok=True)
 D = MODELS / "training_final" / "data"
 BM = ROOT / "backend" / "models"
+ROOT_PEMBANDING = ROOT / "evaluasi" / "model_pembanding"  # LightGBM, tidak dimuat server
+DI_SERVER = ["random_forest"]
 STRUCT = json.loads((ROOT / "backend" / "lexicon.json").read_text(encoding="utf-8"))["struct_cols_order"]
 API = "http://127.0.0.1:5000/predict"
 
@@ -71,12 +73,13 @@ def main():
     # ---- integritas model yang dipasang == model hasil training -----------------------------
     same = {}
     for f in ("model.pkl", "model_lightgbm.pkl", "vectorizer.pkl", "scaler.pkl"):
-        same[f] = {"repo": sha(BM / f), "training_final": sha(MODELS / "training_final" / "model" / f)}
+        asal = ROOT_PEMBANDING if f == "model_lightgbm.pkl" else BM
+        same[f] = {"repo": sha(asal / f), "training_final": sha(MODELS / "training_final" / "model" / f)}
         same[f]["identik"] = same[f]["repo"] == same[f]["training_final"]
     res["integritas_model"] = same
 
     vec, scaler = joblib.load(BM / "vectorizer.pkl"), joblib.load(BM / "scaler.pkl")
-    models = {"random_forest": joblib.load(BM / "model.pkl"), "lightgbm": joblib.load(BM / "model_lightgbm.pkl")}
+    models = {"random_forest": joblib.load(BM / "model.pkl"), "lightgbm": joblib.load(ROOT_PEMBANDING / "model_lightgbm.pkl")}
 
     df = pd.read_csv(D / "split_train_test_holdout.csv")
     df = df.merge(pd.read_csv(D / "teks_bersih.csv", keep_default_na=False)[["path_key", "teks_bersih"]], on="path_key")
@@ -186,7 +189,7 @@ def main():
         payload = html_to_payload(html, r.domain, url)
         payload["text"] = payload["text"][:60000]  # sama dengan batas MAX_CHARS di scanner.js
         n_ok += 1
-        for name in models:
+        for name in DI_SERVER:
             body = json.dumps({**payload, "options": {"model": name, "threshold": 0.5}}).encode()
             t0 = time.perf_counter()
             out = json.load(urllib.request.urlopen(urllib.request.Request(API, body, {"Content-Type": "application/json"}), timeout=60))
@@ -208,7 +211,7 @@ def main():
                 "p95": round(v[int(0.95 * (len(v) - 1))], 1), "maks": round(max(v), 1), "min": round(min(v), 1)}
 
     res["tc05_inference"] = {"jumlah_halaman": n_ok}
-    for name in models:
+    for name in DI_SERVER:
         res["tc05_inference"][name] = {
             "roundtrip_http_ms": summ([x["roundtrip_ms"] for x in lat[name]]),
             "server_total_ms": summ([x["server_total_ms"] for x in lat[name]]),
@@ -218,7 +221,7 @@ def main():
             "selisih_p_judi_maks": round(max(pdiff[name]), 4),
             "selisih_p_judi_rata2": round(statistics.mean(pdiff[name]), 5),
         }
-    pd.DataFrame([{**x, "model": n} for n in models for x in lat[n]]).to_csv(OUT / "latensi_model_per_halaman.csv", index=False)
+    pd.DataFrame([{**x, "model": n} for n in DI_SERVER for x in lat[n]]).to_csv(OUT / "latensi_model_per_halaman.csv", index=False)
 
     (OUT / "hasil_model.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(res, indent=2, ensure_ascii=False))

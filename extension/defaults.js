@@ -2,7 +2,7 @@
 // Nilai dapat diganti lewat chrome.storage.local.settings hanya oleh pengujian otomatis (misalnya alamat server palsu untuk TC-04).
 export const DEFAULTS = {
   apiUrl: "http://127.0.0.1:5000",
-  model: "random_forest",   // model bawaan; LightGBM tersedia di server untuk pembanding
+  model: "random_forest",   // model yang dipakai server
   threshold: 0.5,           // ambang peluang judi untuk label "judi"
   autoScan: true,           // pindai otomatis di domain .ac.id
   watchChanges: true,       // pindai ulang bila konten halaman berubah (SPA / injeksi dinamis)
