@@ -2,25 +2,57 @@
   "chromium": {
     "n": 50,
     "label_ml_sama_dengan_offline": 50,
-    "selisih_p_rata2": 0.0,
+    "selisih_p_rata2": 0.0015,
     "selisih_p_median": 0.0,
-    "selisih_p_maks": 0.0,
+    "selisih_p_maks": 0.0109,
     "beda_label": [],
     "waspada": [
       {
-        "key": "dataset_baru/journal.smaratungga.ac.id/indexphp-index_15eacef782.html",
+        "key": "dataset_baru/www.stkipkieraha.ac.id/home_ebceb52a1a.html",
         "label_benar": 1,
-        "p_judi": 0.33,
-        "p_offline": 0.33,
-        "kw_kuat": 0,
+        "p_judi": 0.369,
+        "p_offline": 0.369,
+        "kw_kuat": 1,
+        "hidden": 1
+      },
+      {
+        "key": "dataset_baru/ununtb.ac.id/sejarah_67aecd95ea.html",
+        "label_benar": 1,
+        "p_judi": 0.356,
+        "p_offline": 0.356,
+        "kw_kuat": 1,
+        "hidden": 1
+      },
+      {
+        "key": "tambahan/faperta.ulm.ac.id/faperta.ulm.ac.id_2fe295dcfb.html",
+        "label_benar": 1,
+        "p_judi": 0.461,
+        "p_offline": 0.468,
+        "kw_kuat": 17,
+        "hidden": 1
+      },
+      {
+        "key": "tambahan/news.unibos.ac.id/news.unibos.ac.id_987b83eb34.html",
+        "label_benar": 0,
+        "p_judi": 0.16,
+        "p_offline": 0.16,
+        "kw_kuat": 6,
         "hidden": 0
       },
       {
-        "key": "negatif_kategori_c/fis.uii.ac.id/blog-2024-08-21-islam-melarang-judi-dan-pinjaman-online_4e2961172d.html",
+        "key": "negatif_kategori_c/apiksibba.ac.id/membangun-literasi-digital-sebagai-upaya-pencegahan-judi-onl_2b83b63894.html",
         "label_benar": 0,
-        "p_judi": 0.1,
-        "p_offline": 0.1,
-        "kw_kuat": 11,
+        "p_judi": 0.396,
+        "p_offline": 0.396,
+        "kw_kuat": 9,
+        "hidden": 0
+      },
+      {
+        "key": "tambahan/ojs.stmik-banjarbaru.ac.id/ojs.stmik-banjarbaru.ac.id_9a8f18d31f.html",
+        "label_benar": 0,
+        "p_judi": 0.317,
+        "p_offline": 0.317,
+        "kw_kuat": 8,
         "hidden": 0
       }
     ]
@@ -28,25 +60,57 @@
   "msedge": {
     "n": 50,
     "label_ml_sama_dengan_offline": 50,
-    "selisih_p_rata2": 0.0,
+    "selisih_p_rata2": 0.0015,
     "selisih_p_median": 0.0,
-    "selisih_p_maks": 0.0,
+    "selisih_p_maks": 0.0109,
     "beda_label": [],
     "waspada": [
       {
-        "key": "dataset_baru/journal.smaratungga.ac.id/indexphp-index_15eacef782.html",
+        "key": "dataset_baru/www.stkipkieraha.ac.id/home_ebceb52a1a.html",
         "label_benar": 1,
-        "p_judi": 0.33,
-        "p_offline": 0.33,
-        "kw_kuat": 0,
+        "p_judi": 0.369,
+        "p_offline": 0.369,
+        "kw_kuat": 1,
+        "hidden": 1
+      },
+      {
+        "key": "dataset_baru/ununtb.ac.id/sejarah_67aecd95ea.html",
+        "label_benar": 1,
+        "p_judi": 0.356,
+        "p_offline": 0.356,
+        "kw_kuat": 1,
+        "hidden": 1
+      },
+      {
+        "key": "tambahan/faperta.ulm.ac.id/faperta.ulm.ac.id_2fe295dcfb.html",
+        "label_benar": 1,
+        "p_judi": 0.461,
+        "p_offline": 0.468,
+        "kw_kuat": 17,
+        "hidden": 1
+      },
+      {
+        "key": "tambahan/news.unibos.ac.id/news.unibos.ac.id_987b83eb34.html",
+        "label_benar": 0,
+        "p_judi": 0.16,
+        "p_offline": 0.16,
+        "kw_kuat": 6,
         "hidden": 0
       },
       {
-        "key": "negatif_kategori_c/fis.uii.ac.id/blog-2024-08-21-islam-melarang-judi-dan-pinjaman-online_4e2961172d.html",
+        "key": "negatif_kategori_c/apiksibba.ac.id/membangun-literasi-digital-sebagai-upaya-pencegahan-judi-onl_2b83b63894.html",
         "label_benar": 0,
-        "p_judi": 0.1,
-        "p_offline": 0.1,
-        "kw_kuat": 11,
+        "p_judi": 0.396,
+        "p_offline": 0.396,
+        "kw_kuat": 9,
+        "hidden": 0
+      },
+      {
+        "key": "tambahan/ojs.stmik-banjarbaru.ac.id/ojs.stmik-banjarbaru.ac.id_9a8f18d31f.html",
+        "label_benar": 0,
+        "p_judi": 0.317,
+        "p_offline": 0.317,
+        "kw_kuat": 8,
         "hidden": 0
       }
     ]

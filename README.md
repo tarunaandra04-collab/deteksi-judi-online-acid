@@ -61,27 +61,30 @@ extension/   manifest.json, content.js, scanner.js, background.js, ringkas.js, p
 backend/     app.py, engine.py, lexicon.json, requirements.txt, models/ (Random Forest, TF-IDF, scaler)
 scripts/     install.ps1, build_assets.py
 evaluasi/    model_pembanding/ (LightGBM, hanya untuk evaluasi, tidak dimuat server)
-tests/       test_parity.py (paritas fitur dengan training), test_api.py (uji endpoint)
+tests/       test_parity.py (paritas fitur dengan training), uji_laporan_*.py (skenario pengujian), e2e_browser.py
 docs/        PANDUAN_LAB.md, KONTRAK_API.md, LAPORAN_TRAINING_FINAL.md, hasil_evaluasi/
 jalankan.ps1 satu perintah untuk demo
 ```
 
-## Hasil model (data final, 1.034 halaman setelah empat berkas gambar dikeluarkan, split per domain/klaster 70:20:10)
+## Hasil model
+
+Data: 1.298 halaman (522 judi, 776 normal) dari 401 domain `.ac.id`, dibagi per domain/klaster 70:20:10 (latih 895 halaman).
 
 | Model | Split | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---|---|---|---|---|---|
-| Random Forest | test (219) | 0,982 | 1,000 | 0,965 | 0,982 | 0,9957 |
-| Random Forest | holdout (105) | 1,000 | 1,000 | 1,000 | 1,000 | 1,0000 |
-| LightGBM | test (219) | 0,986 | 1,000 | 0,974 | 0,987 | 0,9965 |
-| LightGBM | holdout (105) | 0,990 | 1,000 | 0,981 | 0,990 | 1,0000 |
+| Random Forest | test (279) | 0,971 | 1,000 | 0,931 | 0,964 | 0,9984 |
+| Random Forest | holdout (124) | 0,960 | 1,000 | 0,904 | 0,949 | 0,9984 |
+| LightGBM | test (279) | 0,968 | 0,991 | 0,931 | 0,960 | 0,9946 |
+| LightGBM | holdout (124) | 0,960 | 1,000 | 0,904 | 0,949 | 0,9947 |
 
-Uji McNemar RF vs LightGBM tidak bermakna (test p=1,000; holdout p=1,000). Sumber lengkap: [docs/LAPORAN_TRAINING_FINAL.md](docs/LAPORAN_TRAINING_FINAL.md).
+Uji McNemar RF vs LightGBM tidak bermakna (test p=1,000; holdout p=1,000). Validasi silang bersarang 25 lipatan: F1 Random Forest 0,945
+dan LightGBM 0,958 (selisih tidak bermakna, p=0,20). Rincian: [docs/LAPORAN_TRAINING_FINAL.md](docs/LAPORAN_TRAINING_FINAL.md).
 
 ## Keterbatasan (jujur)
 
-1. **Label berasal dari kata kunci (Layer 1)** dan fitur TF-IDF memuat kata yang sama — metrik tinggi tidak membuktikan deteksi
-   judi **tanpa** kata kunci. Halaman judi tanpa kata kunci sengaja dikeluarkan dari training (241 halaman).
-2. Set uji kecil dan berkelompok (65 grup test, 30 grup holdout); p-value/CI bersifat indikatif.
+1. **Sebagian besar label judi berasal dari kata kunci** dan fitur TF-IDF memuat kata yang sama. Halaman judi tanpa kata kunci sangat sedikit
+   di data, sehingga metrik tinggi belum membuktikan deteksi judi **tanpa** kata kunci.
+2. Set uji kecil dan berkelompok (78 grup test, 36 grup holdout); p-value dan selang kepercayaan bersifat indikatif.
 3. Status **Waspada** dan penyorotan memakai aturan kata kunci utuh sebagai pelengkap, bukan pengganti model.
 4. Model dilatih dengan **scikit-learn 1.9.1 / Python 3.14**; `requirements.txt` mengunci versi itu.
 5. Elemen yang disembunyikan lewat CSS eksternal terdeteksi dari gaya terhitung (computed style); teknik penyamaran lain mungkin lolos.

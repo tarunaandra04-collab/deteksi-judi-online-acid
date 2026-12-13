@@ -31,7 +31,7 @@ from test_parity import html_to_payload  # noqa: E402
 
 OUT = ROOT / "docs" / "hasil_uji"
 OUT.mkdir(parents=True, exist_ok=True)
-D = MODELS / "training_final" / "data"
+D = MODELS / "training_gabungan" / "data"
 BM = ROOT / "backend" / "models"
 ROOT_PEMBANDING = ROOT / "evaluasi" / "model_pembanding"  # LightGBM, tidak dimuat server
 DI_SERVER = ["random_forest"]
@@ -74,8 +74,8 @@ def main():
     same = {}
     for f in ("model.pkl", "model_lightgbm.pkl", "vectorizer.pkl", "scaler.pkl"):
         asal = ROOT_PEMBANDING if f == "model_lightgbm.pkl" else BM
-        same[f] = {"repo": sha(asal / f), "training_final": sha(MODELS / "training_final" / "model" / f)}
-        same[f]["identik"] = same[f]["repo"] == same[f]["training_final"]
+        same[f] = {"repo": sha(asal / f), "training_gabungan": sha(MODELS / "training_gabungan" / "model" / f)}
+        same[f]["identik"] = same[f]["repo"] == same[f]["training_gabungan"]
     res["integritas_model"] = same
 
     vec, scaler = joblib.load(BM / "vectorizer.pkl"), joblib.load(BM / "scaler.pkl")
@@ -106,7 +106,7 @@ def main():
             res["tc01_02_03"][name][s] = metrics(d.label.to_numpy(), yhat, p)
 
     # reproduksi angka laporan training
-    rep = json.loads((MODELS / "training_final" / "hasil_evaluasi" / "metrik_ringkas.json").read_text(encoding="utf-8"))
+    rep = json.loads((MODELS / "training_gabungan" / "hasil_evaluasi" / "metrik_ringkas.json").read_text(encoding="utf-8"))
     cocok = True
     for name in models:
         for s in ("test", "holdout"):

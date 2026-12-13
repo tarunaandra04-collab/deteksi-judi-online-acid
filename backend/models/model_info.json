@@ -1,5 +1,5 @@
 {
-  "status": "FINAL -- label Layer 1 (keyword) pada data_final; Layer 2 belum diverifikasi manual",
+  "status": "FINAL -- 1.298 halaman; label dari 91 kata kunci dan penilaian isi halaman",
   "struct_cols_order": [
     "FLNK_01_link_count",
     "FLNK_02_ext_ratio",
@@ -19,8 +19,8 @@
     "n_fitur_aktual": 3000
   },
   "scaler": "MinMaxScaler fit di train",
-  "smote_diterapkan": false,
-  "rasio_minoritas_train": 0.48732394366197185,
+  "smote_diterapkan": true,
+  "rasio_minoritas_train": 0.39553072625698327,
   "ambang_smote": 0.4,
   "random_state": 42,
   "versi": {
@@ -29,5 +29,5 @@
     "numpy": "2.5.4",
     "platform": "Windows-11-10.0.26200-SP0"
   },
-  "catatan": "model.pkl = RandomForest saja (tanpa SMOTE) -> predict(X) langsung seperti model_loader.py; pickle harus dimuat dengan versi scikit-learn yang sama."
+  "catatan": "model.pkl = RandomForest (SMOTE hanya pada data latih); pickle harus dimuat dengan versi scikit-learn yang sama."
 }

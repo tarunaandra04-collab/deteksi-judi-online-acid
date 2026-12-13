@@ -14,7 +14,7 @@ import scipy.sparse as sp
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Andra\PycharmProjects\MODELS")
-D = MODELS / "training_final" / "data"
+D = MODELS / "training_gabungan" / "data"
 BM = ROOT / "backend" / "models"
 STRUCT = json.loads((ROOT / "backend" / "lexicon.json").read_text(encoding="utf-8"))["struct_cols_order"]
 vec, sc, rf = joblib.load(BM / "vectorizer.pkl"), joblib.load(BM / "scaler.pkl"), joblib.load(BM / "model.pkl")

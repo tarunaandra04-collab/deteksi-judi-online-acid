@@ -1,64 +1,64 @@
 {
   "channel": "chromium",
-  "dibuat": "2026-11-26 02:12:36",
+  "dibuat": "2026-12-13 12:54:20",
   "tc": {
     "TC-01": {
       "halaman": 25,
-      "terdeteksi_judi": 24,
-      "waspada": 1,
+      "terdeteksi_judi": 22,
+      "waspada": 3,
       "lolos_aman": 0,
-      "badge_tanda_seru": 24,
+      "badge_tanda_seru": 22,
       "banner_tampil": 25,
-      "rata2_sorotan": 9.4
+      "rata2_sorotan": 17.1
     },
     "TC-02": {
       "halaman": 25,
-      "aman": 24,
-      "waspada": 1,
+      "aman": 22,
+      "waspada": 3,
       "salah_judi": 0,
-      "badge_ok": 24,
-      "banner_tidak_tampil": 24
+      "badge_ok": 22,
+      "banner_tidak_tampil": 22
     },
     "TC-06": {
       "e2e_ms": {
         "n": 50,
-        "rata_rata": 142.7,
-        "median": 87.0,
-        "p95": 392,
-        "min": 68,
-        "maks": 1173
+        "rata_rata": 120.9,
+        "median": 82.0,
+        "p95": 279,
+        "min": 66,
+        "maks": 1081
       },
       "server_ms": {
         "n": 50,
-        "rata_rata": 37.5,
-        "median": 18.5,
-        "p95": 66.1,
-        "min": 14.9,
-        "maks": 400.5
+        "rata_rata": 42.0,
+        "median": 17.8,
+        "p95": 40.4,
+        "min": 14.1,
+        "maks": 1026.9
       },
       "ekstraksi_ms": {
         "n": 50,
-        "rata_rata": 12.4,
+        "rata_rata": 11.9,
         "median": 6.0,
-        "p95": 34,
+        "p95": 25,
         "min": 3,
-        "maks": 95
+        "maks": 99
       },
       "load_ke_hasil_ms": {
         "n": 50,
-        "rata_rata": 680.7,
-        "median": 626.0,
-        "p95": 929,
-        "min": 621,
-        "maks": 1733
+        "rata_rata": 659.1,
+        "median": 625.5,
+        "p95": 789,
+        "min": 620,
+        "maks": 1542
       },
       "popup_tampil_ms": {
         "n": 10,
-        "rata_rata": 110.1,
-        "median": 75.0,
-        "p95": 165.0,
-        "min": 68.8,
-        "maks": 280.8
+        "rata_rata": 73.2,
+        "median": 69.4,
+        "p95": 80.2,
+        "min": 58.2,
+        "maks": 108.5
       },
       "persen_di_bawah_2000ms_e2e": 100.0,
       "persen_di_bawah_2000ms_load_ke_hasil": 100.0
@@ -76,7 +76,7 @@
       "jumlah_elemen_dilaporkan": 5,
       "fitur_has_hidden": 1,
       "label": "judi",
-      "p_judi": 1,
+      "p_judi": 0.9012,
       "popup_menampilkan_elemen_tersembunyi": true,
       "popup_jumlah_bagian": 5,
       "kontrol_negatif": {
@@ -91,7 +91,7 @@
       "tanpa_persentase_dan_istilah_teknis": true,
       "popup_kata_status_10_halaman": 10,
       "popup_diperiksa": 10,
-      "cuplikan_popup": "ictmandalawaluya.ac.id | ADA JUDI | Halaman ini berisi konten judi online. | Hasil pemeriksaan | ✕ | Tulisan judi terlihat | 1 kata | ✕ | Tulisan judi tersembunyi | 10 bagian | ✕ | Tautan ke situs judi | 20 tautan | Sembunyika"
+      "cuplikan_popup": "pko.ubharajaya.ac.id | ADA JUDI | Halaman ini berisi konten judi online. | Hasil pemeriksaan | ✕ | Tulisan judi terlihat | 5 kata | ✓ | Tulisan judi tersembunyi | Tidak ada | ✓ | Tautan ke situs judi | Tidak ada | Sembunyikan "
     },
     "TC-04": {
       "status_state": "error",
@@ -112,9 +112,9 @@
       "html_rusak": {
         "berhasil": true,
         "label": "judi",
-        "p_judi": 1,
+        "p_judi": 0.5747,
         "error": null,
-        "ms_e2e": 117,
+        "ms_e2e": 57,
         "ms_ekstrak": 2,
         "dom_depth": 13,
         "tautan": 1
@@ -122,9 +122,9 @@
       "halaman_kosong": {
         "berhasil": true,
         "label": "aman",
-        "p_judi": 0,
+        "p_judi": 0.0512,
         "error": null,
-        "ms_e2e": 161,
+        "ms_e2e": 66,
         "ms_ekstrak": 1,
         "dom_depth": 3,
         "tautan": 0
@@ -132,29 +132,29 @@
       "bukan_html_json": {
         "berhasil": true,
         "label": "aman",
-        "p_judi": 0,
+        "p_judi": 0.0823,
         "error": null,
-        "ms_e2e": 281,
-        "ms_ekstrak": 2,
+        "ms_e2e": 73,
+        "ms_ekstrak": 1,
         "dom_depth": 3,
         "tautan": 0
       },
       "halaman_besar_14000_paragraf": {
         "berhasil": true,
         "label": "aman",
-        "p_judi": 0,
+        "p_judi": 0.0543,
         "error": null,
-        "ms_e2e": 575,
-        "ms_ekstrak": 147,
+        "ms_e2e": 287,
+        "ms_ekstrak": 140,
         "dom_depth": 4,
         "tautan": 14000
       },
       "dom_sangat_dalam_1500": {
         "berhasil": true,
         "label": "judi",
-        "p_judi": 1,
+        "p_judi": 0.7178,
         "error": null,
-        "ms_e2e": 155,
+        "ms_e2e": 56,
         "ms_ekstrak": 5,
         "dom_depth": 513,
         "tautan": 0
@@ -185,22 +185,22 @@
   },
   "konfusi_ekstensi": {
     "judi_saja_sebagai_positif": {
-      "tp": 24,
-      "fn": 1,
+      "tp": 22,
+      "fn": 3,
       "fp": 0,
       "tn": 25,
-      "recall": 0.96,
+      "recall": 0.88,
       "precision": 1.0,
-      "akurasi": 0.98
+      "akurasi": 0.94
     },
     "judi_atau_waspada_sebagai_positif": {
       "tp": 25,
       "fn": 0,
-      "fp": 1,
-      "tn": 24,
+      "fp": 3,
+      "tn": 22,
       "recall": 1.0,
-      "precision": 0.9615,
-      "akurasi": 0.98
+      "precision": 0.8929,
+      "akurasi": 0.94
     },
     "halaman_gagal_dipindai": []
   }

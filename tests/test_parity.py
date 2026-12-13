@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 import engine  # noqa: E402
 
 MODELS = Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Andra\PycharmProjects\MODELS")
-D = MODELS / "training_final" / "data"
+D = MODELS / "training_gabungan" / "data"
 
 
 def html_to_payload(html, domain, url):

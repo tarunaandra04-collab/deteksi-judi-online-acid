@@ -93,13 +93,16 @@ def stat(v):
 
 def main():
     # ---- pilih halaman nyata dari test+holdout (belum pernah dilihat model saat training)
-    df = pd.read_csv(MODELS / "training_final" / "data" / "split_train_test_holdout.csv")
+    df = pd.read_csv(MODELS / "training_gabungan" / "data" / "split_train_test_holdout.csv")
     ev = df[df.split.isin(["test", "holdout"])]
     sample = pd.concat([ev[ev.label == 1].sample(args.n, random_state=7), ev[ev.label == 0].sample(args.n, random_state=7)]).reset_index(drop=True)
     pages = {}
     for _, r in sample.iterrows():
         try:
-            pages[pseudo_url(r.domain, r.path_abs)] = (open(r.path_abs, encoding="utf-8").read(), int(r.label), r.path_key)
+            u = pseudo_url(r.domain, r.path_abs)
+            while u in pages:  # dua berkas bisa menghasilkan alamat tiruan yang sama
+                u = u.rstrip("/") + "-2"
+            pages[u] = (open(r.path_abs, encoding="utf-8").read(), int(r.label), r.path_key)
         except OSError:
             pass
     print(f"halaman nyata siap: {len(pages)}", flush=True)
