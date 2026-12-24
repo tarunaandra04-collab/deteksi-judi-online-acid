@@ -9,7 +9,7 @@
 
   Browser dibuka dengan profil terpisah (folder .browser-profile) sehingga tidak mengganggu profil
   pengguna lain di komputer lab. Jika browser menolak --load-extension (kebijakan versi baru),
-  skrip menampilkan cara manual (Load unpacked) -- lihat docs/PANDUAN_LAB.md.
+  skrip menampilkan cara manual (Load unpacked) -- lihat docs/PANDUAN_INSTALASI.md.
 #>
 param(
     [switch]$NoBrowser,

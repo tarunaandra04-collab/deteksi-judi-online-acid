@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Deteksi Judi Online .ac.id",
   "version": "3.0.0",
-  "description": "Memeriksa halaman website berdomain .ac.id dan memberi tahu pengguna apakah halaman tersebut berisi konten judi online (lampu hijau, kuning, atau merah).",
+  "description": "Mendeteksi konten judi online pada halaman website berdomain .ac.id menggunakan model Random Forest pada server lokal.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

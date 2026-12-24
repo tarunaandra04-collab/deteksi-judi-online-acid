@@ -1,4 +1,4 @@
-# Ringkasan pelatihan dan evaluasi model
+# Ringkasan Pelatihan dan Evaluasi Model
 
 Pengumpulan data 23 Oktober sampai 13 Desember 2026. Angka di bawah dibaca dari berkas hasil di `docs/hasil_evaluasi/`.
 
@@ -43,7 +43,8 @@ SMOTE (k=5) diterapkan pada data latih karena kelas minoritas 39,6% (di bawah 40
 | LightGBM | test | 279 | 0,968 | 0,991 | 0,931 | 0,960 | 0,9946 | 162 | 1 | 8 | 108 |
 | LightGBM | holdout | 124 | 0,960 | 1,000 | 0,904 | 0,949 | 0,9947 | 72 | 0 | 5 | 47 |
 
-Uji McNemar eksak: test b=4, c=3, p=1,000. Holdout b=0, c=0, p=1,000.
+Uji McNemar eksak menghasilkan p = 1,000 pada data uji (b = 4, c = 3) dan data holdout (b = 0, c = 0), sehingga tidak ada
+perbedaan signifikan antara kedua model.
 
 ## Validasi silang bersarang (5 lipatan diulang 5 kali)
 

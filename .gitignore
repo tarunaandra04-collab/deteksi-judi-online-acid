@@ -13,7 +13,7 @@ backend.log.err
 .DS_Store
 Thumbs.db
 
-# dataset mentah (besar & berisi halaman nyata) tidak ikut repo
+# data mentah (HTML halaman asli) tidak disertakan, dataset publik ada di data/
 dataset/
 data_final/
 

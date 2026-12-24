@@ -1,4 +1,6 @@
-# Kontrak API (ekstensi ⇄ Flask)
+# Kontrak API
+
+Dokumen ini menjelaskan antarmuka HTTP antara ekstensi peramban dan server inferensi lokal.
 
 Basis: `http://127.0.0.1:5000`
 

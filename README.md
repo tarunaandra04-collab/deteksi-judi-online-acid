@@ -1,16 +1,55 @@
-# Deteksi Konten Judi Online pada Website `.ac.id`
+# Deteksi Konten Judi Online pada Website Berdomain `.ac.id` Menggunakan N-Gram dan Random Forest
 
-Browser extension (Manifest V3, Microsoft Edge / Chrome) + server Flask lokal yang
-mendeteksi konten judi online yang disisipkan ke website berdomain `.ac.id`.
-Model: **Random Forest** (dipakai pada ekstensi) dan **LightGBM** (dibandingkan saat evaluasi) dengan fitur
-**TF-IDF n-gram (1,2) + 8 fitur struktural** (tautan, iframe, elemen tersembunyi, kedalaman DOM, meta, URL).
+Repositori ini memuat ekstensi peramban, server inferensi lokal, model terlatih, dan dataset dari penelitian tugas akhir
+pada Program Studi Rekayasa Sistem Komputer, Institut Bisnis dan Teknologi Indonesia (2026).
 
-> Proyek skripsi — Program Studi Rekayasa Sistem Komputer, Institut Bisnis dan Teknologi Indonesia (2026).
-> Ini **prototipe penelitian**: hasilnya adalah indikasi awal, bukan vonis.
+## Ringkasan
 
-## Mulai cepat (Windows, komputer lab)
+Konten judi online kerap disisipkan ke dalam website institusi pendidikan tanpa terlihat oleh pengelolanya.
+Penelitian ini membangun pengklasifikasi halaman berdasarkan representasi TF-IDF unigram dan bigram (3.000 fitur)
+serta delapan fitur tautan dan struktur HTML. Model Random Forest diterapkan pada ekstensi peramban berbasis
+Manifest V3, sedangkan LightGBM digunakan sebagai model pembanding pada tahap evaluasi.
 
-Prasyarat: Python 3.11+ (diuji 3.14), Microsoft Edge atau Chrome, koneksi internet saat pertama kali.
+## Isi repositori
+
+| Folder atau berkas | Isi |
+|---|---|
+| `extension/` | Ekstensi peramban untuk Microsoft Edge dan Google Chrome |
+| `backend/` | Server Flask lokal, leksikon, model Random Forest, vectorizer, dan scaler |
+| `evaluasi/` | Model LightGBM sebagai pembanding |
+| `data/` | Dataset penelitian beserta [kamus datanya](data/README.md) |
+| `scripts/` | Skrip instalasi, penyusunan aset, dan evaluasi ulang |
+| `tests/` | Pengujian paritas fitur, pengujian ekstensi, dan halaman uji |
+| `docs/` | [Panduan instalasi](docs/PANDUAN_INSTALASI.md), [kontrak API](docs/KONTRAK_API.md), [ringkasan pelatihan dan evaluasi](docs/LAPORAN_TRAINING_FINAL.md) |
+
+## Ekstensi peramban
+
+### Fungsi
+
+| Fungsi | Keterangan |
+|---|---|
+| Pemeriksaan otomatis | Halaman `.ac.id` diperiksa setelah selesai dimuat dan diperiksa ulang apabila isi atau alamatnya berubah |
+| Status hasil | **AMAN**, **HATI-HATI** (model menilai aman tetapi terdapat bukti judi menurut aturan), atau **ADA JUDI** |
+| Tiga pemeriksaan | Tulisan judi yang terlihat, tulisan judi yang disembunyikan, dan tautan ke situs judi |
+| Penandaan pada halaman | Kata terkait judi dan tautan mencurigakan dapat disorot langsung pada halaman |
+| Salin laporan | Ringkasan temuan dapat disalin untuk disampaikan kepada pengelola website |
+| Pemeriksaan manual | Halaman di luar `.ac.id` dapat diperiksa atas permintaan pengguna (izin `activeTab`) |
+
+### Arsitektur
+
+```
+Halaman web ──► content script ──► service worker ──HTTP POST──► server Flask (127.0.0.1:5000)
+     ▲          (teks, tautan, DOM,        │                       (prapemrosesan, 3.008 fitur,
+     │           elemen tersembunyi)       ▼                        Random Forest)
+     └────────── lencana dan sorotan ◄── popup
+```
+
+Data halaman hanya dikirim ke server pada komputer pengguna. Izin yang diminta terbatas pada `storage`, `activeTab`,
+dan `scripting`.
+
+### Menjalankan
+
+Prasyarat: Windows, Python 3.11 atau lebih baru (diuji pada 3.14), serta Microsoft Edge atau Google Chrome.
 
 ```powershell
 git clone https://github.com/tarunaandra04-collab/deteksi-judi-online-acid.git
@@ -18,77 +57,43 @@ cd deteksi-judi-online-acid
 powershell -ExecutionPolicy Bypass -File .\jalankan.ps1
 ```
 
-Skrip itu akan: (1) membuat `.venv` dan memasang dependensi (sekali saja), (2) menyalakan server model,
-(3) membuka Edge dengan ekstensi **sudah termuat**. Buka halaman `.ac.id` mana pun lalu lihat lencana di pojok halaman
-dan ikon perisai di toolbar. Hentikan server dengan `.\jalankan.ps1 -Stop`.
+Langkah rinci dan penanganan masalah tersedia pada [panduan instalasi](docs/PANDUAN_INSTALASI.md).
 
-Jika browser menolak pemuatan otomatis, muat manual: `edge://extensions` → aktifkan **Developer mode** →
-**Load unpacked** → pilih folder `extension/`. Detail ada di [docs/PANDUAN_LAB.md](docs/PANDUAN_LAB.md).
+## Dataset
 
-## Apa yang dilakukan ekstensi
+Dataset terdiri atas **1.298 halaman dari 401 domain `.ac.id`** (522 halaman judi dan 776 halaman normal) yang
+dikumpulkan pada 23 Oktober sampai 13 Desember 2026. Versi yang dipublikasikan berisi teks hasil prapemrosesan, delapan
+fitur struktural, label, dan pembagian data. Identitas domain disamarkan dan berkas HTML mentah tidak disertakan.
+Penjelasan lengkap tersedia pada [data/README.md](data/README.md).
 
-Dirancang sederhana untuk pengguna awam (saran pembimbing): cukup tahu apakah halaman berisi judi atau tidak.
+## Hasil evaluasi
 
-| Fitur | Keterangan |
-|---|---|
-| Pindai otomatis `.ac.id` | Saat halaman selesai dimuat; dipindai ulang bila konten berubah (MutationObserver) atau URL berubah (SPA) |
-| Lampu lalu lintas | Popup menampilkan **AMAN** (hijau), **HATI-HATI** (kuning: model bilang aman tetapi ada bukti aturan), atau **ADA JUDI** (merah), dengan satu kalimat penjelasan |
-| Tiga pemeriksaan | *Tulisan judi terlihat*, *tulisan judi tersembunyi* (display:none, opacity:0, font-size:0, di luar layar), dan *tautan ke situs judi* — masing-masing bertanda centang, seru, atau silang |
-| Lihat di halaman | Tombol untuk menandai kata judi dan tautan mencurigakan langsung di halaman |
-| Lencana bulat | Muncul di pojok halaman hanya bila ada temuan; diklik membuka ringkasan yang sama |
-| Salin laporan | Ringkasan temuan (termasuk peluang model) siap dikirim ke admin website |
-| Mode manual di domain mana pun | Tombol "Periksa halaman ini" (izin `activeTab`, hanya tab aktif) — berguna untuk demo di halaman uji |
-
-Tidak ada halaman pengaturan, riwayat, atau persentase di antarmuka. Model pada server: Random Forest.
-
-## Arsitektur
-
-```
-Halaman .ac.id ── content.js + scanner.js ──► background.js (service worker) ──HTTP POST──► Flask :5000 /predict
-   ▲   (ekstrak teks, tautan, DOM,                    │ badge ikon                             │ engine.py: normalisasi Sastrawi,
-   │    deteksi elemen tersembunyi)                   ▼                                        │ 8 fitur struktural, TF-IDF,
-   └── lencana + sorotan ◄──────────── popup.html                                         ▼ Random Forest → JSON
-```
-
-- Data halaman **hanya dikirim ke `127.0.0.1`** (ekstensi menolak alamat selain localhost).
-- Fitur di backend direplikasi **persis** dari skrip training (lihat `tests/test_parity.py`).
-- `backend/lexicon.json` adalah sumber tunggal leksikon; `scripts/build_assets.py` menyalinnya ke `extension/lexicon.js`.
-
-## Struktur repo
-
-```
-extension/   manifest.json, content.js, scanner.js, background.js, ringkas.js, popup.*, icons/
-backend/     app.py, engine.py, lexicon.json, requirements.txt, models/ (Random Forest, TF-IDF, scaler)
-scripts/     install.ps1, build_assets.py
-evaluasi/    model_pembanding/ (LightGBM, hanya untuk evaluasi, tidak dimuat server)
-tests/       test_parity.py (paritas fitur dengan training), uji_laporan_*.py (skenario pengujian), e2e_browser.py
-docs/        PANDUAN_LAB.md, KONTRAK_API.md, LAPORAN_TRAINING_FINAL.md, hasil_evaluasi/
-jalankan.ps1 satu perintah untuk demo
-```
-
-## Hasil model
-
-Data: 1.298 halaman (522 judi, 776 normal) dari 401 domain `.ac.id`, dibagi per domain/klaster 70:20:10 (latih 895 halaman).
-
-| Model | Split | Accuracy | Precision | Recall | F1 | ROC-AUC |
+| Model | Data | Akurasi | Precision | Recall | F1-score | ROC-AUC |
 |---|---|---|---|---|---|---|
-| Random Forest | test (279) | 0,971 | 1,000 | 0,931 | 0,964 | 0,9984 |
+| Random Forest | uji (279) | 0,971 | 1,000 | 0,931 | 0,964 | 0,9984 |
 | Random Forest | holdout (124) | 0,960 | 1,000 | 0,904 | 0,949 | 0,9984 |
-| LightGBM | test (279) | 0,968 | 0,991 | 0,931 | 0,960 | 0,9946 |
+| LightGBM | uji (279) | 0,968 | 0,991 | 0,931 | 0,960 | 0,9946 |
 | LightGBM | holdout (124) | 0,960 | 1,000 | 0,904 | 0,949 | 0,9947 |
 
-Uji McNemar RF vs LightGBM tidak bermakna (test p=1,000; holdout p=1,000). Validasi silang bersarang 25 lipatan: F1 Random Forest 0,945
-dan LightGBM 0,958 (selisih tidak bermakna, p=0,20). Rincian: [docs/LAPORAN_TRAINING_FINAL.md](docs/LAPORAN_TRAINING_FINAL.md).
+Uji McNemar eksak menunjukkan tidak ada perbedaan signifikan antara kedua model (p = 1,000 pada data uji dan holdout).
+Hasil validasi silang bersarang 25 lipatan juga tidak menunjukkan perbedaan signifikan (F1-score 0,945 dan 0,958, p = 0,20).
 
-## Keterbatasan (jujur)
+Evaluasi pada dataset publik dapat diulang dengan perintah berikut setelah dependensi terpasang.
 
-1. **Sebagian besar label judi berasal dari kata kunci** dan fitur TF-IDF memuat kata yang sama. Halaman judi tanpa kata kunci sangat sedikit
-   di data, sehingga metrik tinggi belum membuktikan deteksi judi **tanpa** kata kunci.
-2. Set uji kecil dan berkelompok (78 grup test, 36 grup holdout); p-value dan selang kepercayaan bersifat indikatif.
-3. Status **Waspada** dan penyorotan memakai aturan kata kunci utuh sebagai pelengkap, bukan pengganti model.
-4. Model dilatih dengan **scikit-learn 1.9.1 / Python 3.14**; `requirements.txt` mengunci versi itu.
-5. Elemen yang disembunyikan lewat CSS eksternal terdeteksi dari gaya terhitung (computed style); teknik penyamaran lain mungkin lolos.
+```powershell
+.\.venv\Scripts\python.exe scripts\evaluasi_dataset.py
+```
 
-## Lisensi & etika
+## Keterbatasan
 
-Dipakai untuk riset dan pembelajaran. Data halaman diproses lokal dan tidak disimpan; ekstensi hanya menyimpan hasil pemeriksaan sementara pada tab yang terbuka.
+1. Sebagian besar label judi berasal dari kata kunci yang juga menjadi bagian fitur teks. Kinerja yang tinggi belum
+   membuktikan kemampuan mendeteksi konten judi yang tidak memuat kata kunci.
+2. Data uji dan holdout berukuran terbatas sehingga hasil uji statistik bersifat indikatif.
+3. Ekstensi hanya memeriksa konten yang diterima pengunjung. Konten yang ditampilkan khusus kepada perayap mesin pencari
+   (cloaking) tidak dapat dideteksi.
+4. Model disimpan dengan scikit-learn 1.9.1 dan Python 3.14. Versi pustaka dikunci pada `backend/requirements.txt`.
+
+## Penggunaan
+
+Repositori ini ditujukan untuk penelitian dan pendidikan. Hasil pemeriksaan merupakan indikasi awal dan perlu
+diverifikasi oleh pengelola website sebelum dilakukan tindakan.
